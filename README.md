@@ -1,2 +1,138 @@
 # dotconfig
-Has files that go in my .config directory
+
+My personal collection of dotfiles for Unix-like systems, with an emphasis on BSD and Linux. This repository keeps my desktop environment, terminal, and editor configurations in one place so I can easily maintain them and reuse them across machines.
+
+The directory layout is designed to work with [GNU Stow](https://www.gnu.org/software/stow/), which manages configuration files using symbolic links rather than copying them into my home directory.
+
+## Configurations
+
+| Directory | Application | Purpose |
+| :--- | :--- | :--- |
+| [`alacritty`](alacritty/) | [Alacritty](https://alacritty.org/) | Terminal emulator |
+| [`awesome`](awesome/) | [awesome](https://awesomewm.org/) | Tiling window manager |
+| [`fvwm3`](fvwm3/) | [FVWM3](https://www.fvwm.org/) | Highly configurable window manager |
+| [`nbnvim`](nbnvim/) | [Neovim](https://neovim.io/) | Alternative Neovim configuration |
+| [`nvim`](nvim/) | [Neovim](https://neovim.io/) | Neovim editor configuration |
+| [`picom`](picom/) | [Picom](https://github.com/yshui/picom) | X11 compositor |
+| [`rofi`](rofi/) | [Rofi](https://github.com/davatorium/rofi) | Application launcher and window switcher |
+
+## Repository layout
+
+Each configuration is organized as a separate Stow package and mirrors the path it will occupy in the home directory.
+
+```text
+dotconfig/
+├── alacritty/.config/alacritty/
+├── awesome/.config/awesome/
+├── fvwm3/.config/fvwm3/
+├── nbnvim/.config/nvim/
+├── nvim/.config/nvim/
+├── picom/.config/picom/
+├── rofi/.config/rofi/
+├── LICENSE
+└── README.md
+```
+
+## Getting started
+
+### Prerequisites
+
+- Git
+- GNU Stow
+- The applications whose configurations you wish to use
+
+Install Git and Stow with your system's package manager if needed:
+
+| System | Command |
+| :--- | :--- |
+| OpenBSD | `doas pkg_add git stow` |
+| NetBSD | `sudo pkgin install git stow` |
+| FreeBSD | `sudo pkg install git stow` |
+| Gentoo | `sudo emerge --ask dev-vcs/git app-admin/stow` |
+| Arch Linux / Artix Linux | `sudo pacman -S git stow` |
+| Chemira | `apk add stow`|
+Use your preferred privilege escalation tool, or run package installation as root where appropriate.
+
+### Clone the repository
+
+```sh
+git clone https://github.com/rgeorgia/dotconfig.git ~/dotconfig
+cd ~/dotconfig
+```
+
+### Install a configuration
+
+First, preview the symbolic links Stow will create:
+
+```sh
+stow -n -v -t "$HOME" alacritty
+```
+
+If the preview reports no conflicts, apply the configuration:
+
+```sh
+stow -v -t "$HOME" alacritty
+```
+
+Select multiple packages as needed. For example, an X11 desktop using awesome:
+
+```sh
+stow -n -v -t "$HOME" awesome picom rofi
+stow -v -t "$HOME" awesome picom rofi
+```
+
+> [!IMPORTANT]
+> Back up existing configuration files before installing these dotfiles. Review any conflicts reported by Stow instead of deleting or overwriting your existing files blindly.
+
+### Choose a Neovim configuration
+
+The `nvim` and `nbnvim` packages both target `~/.config/nvim`. Choose **one**, not both.
+
+```sh
+stow -v -t "$HOME" nvim
+```
+
+To switch from `nvim` to `nbnvim`:
+
+```sh
+stow -D -v -t "$HOME" nvim
+stow -n -v -t "$HOME" nbnvim
+stow -v -t "$HOME" nbnvim
+```
+
+## Keeping things up to date
+
+Because Stow uses symbolic links, edits to linked configuration files are reflected in the repository. Review and commit changes as usual with Git.
+
+To retrieve updates:
+
+```sh
+cd ~/dotconfig
+git status
+git pull --ff-only
+```
+
+If files have been added or removed within a package, restow it to refresh the links:
+
+```sh
+stow -R -v -t "$HOME" alacritty
+```
+
+## Removing a configuration
+
+Unstow the package to remove its managed links without deleting the original files in this repository:
+
+```sh
+cd ~/dotconfig
+stow -D -v -t "$HOME" alacritty
+```
+
+## Notes
+
+These are my personal, evolving configurations, not a distribution-independent installer. Some settings, fonts, plugins, external programs, and paths may need adjustment depending on the operating system and installed software.
+
+Feel free to browse, borrow, and adapt these configurations to suit your own workflow.
+
+## License
+
+This repository is licensed under the [BSD 3-Clause License](LICENSE).
