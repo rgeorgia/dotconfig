@@ -46,8 +46,7 @@ local colors = {
 -- The number of tags is deduced from the size of this table (up to a max of 12).
 -- The default is 9. To use more, add entries here and uncomment the matching
 -- keybinds for tags 10-12 further down in this file.
-local tags = { "1", "2", "3", "4", "5", "6", "7", "8", "9" }
--- local tags = { "1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12" } -- Example of 12 tags
+local tags = { "1", "www", "dev", "writing", "5", "6", "7", "8", "9" }
 -- local tags = { "", "󰊯", "", "", "󰙯", "󱇤", "", "󱘶", "󰧮" } -- Example of nerd font icon tags
 
 -- Font for the status bar (use "fc-list" to see available fonts)
