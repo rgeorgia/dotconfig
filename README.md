@@ -1,6 +1,6 @@
 # dotconfig
 
-My personal collection of dotfiles for Unix-like systems, with an emphasis on BSD and Linux. This repository keeps my desktop environment, terminal, and editor configurations in one place so I can easily maintain them and reuse them across machines.
+This is my personal collection of "dot files" for NetBSD and OpenBSD; however, some of them could be used for some Linux distros. The reason for this repo was born from the fact that I install, configure, tear down and build again many **many** OpenBSD and NetBSD desktops. I used to tar up the various ``.config/config_dir`` and save them on a FreeBSD server. The with each fresh install I would `scp` the `.tar.gz` file and *untar* the file into the `.config` directory. As you can imagine that becomes unwieldy and error prone. Watching Tony Banters YouTube video I noticed he had dedicated repositories for each configuration directory/file. I thought, "Hey! That's a good idea." However, I want all my config files in one repository, so I asked *the oracle* and it pointed me towards `stow`.
 
 The directory layout is designed to work with [GNU Stow](https://www.gnu.org/software/stow/), which manages configuration files using symbolic links rather than copying them into my home directory.
 
