@@ -102,7 +102,7 @@ stow -v -t "$HOME" nbnvim
 
 ## Keeping things up to date
 
-Because Stow uses symbolic links, edits to linked configuration files are reflected in the repository. Review and commit changes as usual with Git.
+Stow uses symbolic links, so any edits are reflected in the repository. That eliminates me making wanted changes and failing to update the repository.
 
 To retrieve updates:
 
@@ -128,8 +128,6 @@ stow -D -v -t "$HOME" alacritty
 ```
 
 ## Notes
-
-These are my personal, evolving configurations, not a distribution-independent installer. Some settings, fonts, plugins, external programs, and paths may need adjustment depending on the operating system and installed software.
 
 Feel free to browse, borrow, and adapt these configurations to suit your own workflow.
 
