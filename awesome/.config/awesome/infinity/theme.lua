@@ -113,7 +113,7 @@ end
 local os_name = get_os()
 
 if os_name == "NetBSD" then
-    theme.wallpaper = "/home/rgeorgia/.config/awesome/infinity/netbsd-lion.png"
+    theme.wallpaper = themes_path .. "infinity/netbsd-lion.png"
 elseif os_name == "OpenBSD" then
     theme.wallpaper = "/home/rgeorgia/.config/awesome/infinity/openbsd-background.png"
 else
