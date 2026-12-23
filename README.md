@@ -4,13 +4,15 @@ This is my personal collection of "dot files" for NetBSD and OpenBSD; however, s
 
 The directory layout is designed to work with [GNU Stow](https://www.gnu.org/software/stow/), which manages configuration files using symbolic links rather than copying them into my home directory.
 
-```text
+```bash
 
     $ perldoc /usr/local/bin/stow
 
     <snip>
 
-     However Stow is still used not only for software package management, but also for other purposes, such as facilitating a more controlled approach to management of configuration files in the user's home directory, especially when coupled with version control systems.
+     However Stow is still used not only for software package management, but also for other purposes, 
+     such as facilitating a more controlled approach to management of configuration files in the user's 
+     home directory, especially when coupled with version control systems.
      
     <snip>
 ```
