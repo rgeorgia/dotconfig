@@ -4,7 +4,7 @@ This is my personal collection of "dot files" for NetBSD and OpenBSD; however, s
 
 The directory layout is designed to work with [GNU Stow](https://www.gnu.org/software/stow/), which manages configuration files using symbolic links rather than copying them into my home directory.
 
-```bash
+```text
 
     $ perldoc /usr/local/bin/stow
 
