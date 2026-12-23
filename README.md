@@ -82,7 +82,7 @@ stow -v -t "$HOME" awesome picom rofi
 ```
 
 > [!IMPORTANT]
-> Back up existing configuration files before installing these dotfiles. Review any conflicts reported by Stow instead of deleting or overwriting your existing files blindly.
+> Avoiding the foot gun. I need to make sure I backup my existing config files **before** using `stow` to install the new dotfiles. Also, I need to make myself do the `stow` dry runs first and (gasp) pay attention to any messages or warnings.
 
 ### Choose a Neovim configuration
 
