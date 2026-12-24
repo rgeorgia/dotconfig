@@ -55,6 +55,25 @@ local bar_font = "monospace:style=Bold:size=13"
 -- Define your blocks
 -- Similar to widgets in qtile, or dwmblocks
 local blocks = {
+    oxwm.bar.block.static({
+        text = "[",
+        interval = 999999999,
+        color = colors.lavender,
+        underline = false,
+    }),
+    oxwm.bar.block.shell({
+        format = "{}",
+        command = "hostname -s",
+        interval = 999999999,
+        color = colors.blue,
+        underline = false,
+    }),
+    oxwm.bar.block.static({
+        text = "]",
+        interval = 999999999,
+        color = colors.lavender,
+        underline = false,
+    }),
     oxwm.bar.block.ram({
         format = "Ram: {used} / {total} GB",
         interval = 5,
