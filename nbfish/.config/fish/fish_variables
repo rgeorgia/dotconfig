@@ -1,0 +1,8 @@
+# This file contains fish universal variable definitions.
+# VERSION: 3.0
+SETUVAR --export MANPAGER:sh\x20\x2dc\x20\x27col\x20\x2dbx\x20\x7c\x20bat\x20\x2dl\x20man\x20\x2dp\x27
+SETUVAR --export MANROFFOPT:\x2dc
+SETUVAR __done_min_cmd_duration:10000
+SETUVAR __done_notification_urgency_level:low
+SETUVAR __fish_initialized:4300
+SETUVAR fish_user_paths:/usr/pkg/emul/linux/usr/lib\x1e/usr/pkg/emul/linux/usr/lib64\x1e/sbin\x1e/usr/sbin\x1e/home/rgeorgia/perl5/bin\x1e/home/rgeorgia/bin\x1e/home/rgeorgia/\x2ecpan\x1e/home/rgeorgia/\x2eraku/bin
