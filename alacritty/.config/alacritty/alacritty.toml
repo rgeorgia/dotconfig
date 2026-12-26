@@ -46,7 +46,7 @@ bold = { family = "Jetbrains Mono", style = "Bold" }
 italic = { family = "Jetbrains Mono", style = "Italic" }
 bold_italic = { family = "Jetbrains Mono", style = "Bold Italic" }
 builtin_box_drawing = true
-size = 13.0
+size = 14.0
 
 [cursor]
 style = { shape = "Block", blinking = "On" }
