@@ -23,7 +23,6 @@ local modkey = "Mod4"
 
 -- Terminal emulator command (defaults to alacritty)
 local terminal = "alacritty"
--- local terminal = "st"
 
 -- Color palette - customize these to match your theme
 -- Alternatively you can import other files in here, such as
@@ -46,17 +45,37 @@ local colors = {
 -- The number of tags is deduced from the size of this table (up to a max of 12).
 -- The default is 9. To use more, add entries here and uncomment the matching
 -- keybinds for tags 10-12 further down in this file.
-local tags = { "1", "www", "dev", "writing", "5", "6", "7", "8", "9" }
+local tags = { "1", "2", "3", "4", "5", "6", "7", "8", "9" }
+-- local tags = { "1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12" } -- Example of 12 tags
 -- local tags = { "", "󰊯", "", "", "󰙯", "󱇤", "", "󱘶", "󰧮" } -- Example of nerd font icon tags
 
 -- Font for the status bar (use "fc-list" to see available fonts)
-local bar_font = "monospace:style=Bold:size=13"
+local bar_font = "monospace:style=Bold:size=14"
 
 -- Define your blocks
 -- Similar to widgets in qtile, or dwmblocks
 local blocks = {
+    oxwm.bar.block.static({
+        text = "<",
+        interval = 999999999,
+        color = colors.lavender,
+        underline = false,
+    }),
+    oxwm.bar.block.shell({
+        format = "{}",
+        command = "hostname -s",
+        interval = 999999999,
+        color = colors.red,
+        underline = false,
+    }),
+    oxwm.bar.block.static({
+        text = ">",
+        interval = 999999999,
+        color = colors.lavender,
+        underline = false,
+    }),
     oxwm.bar.block.ram({
-        format = "Ram: {used} / {total} GB",
+        format = "Ram: {used}/{total} GB",
         interval = 5,
         color = colors.light_blue,
         underline = false,
@@ -69,7 +88,7 @@ local blocks = {
     }),
     oxwm.bar.block.shell({
         format = "{}",
-        command = "uname -r",
+        command = "uname -sr",
         interval = 999999999,
         color = colors.red,
         underline = false,
@@ -82,7 +101,7 @@ local blocks = {
     }),
     oxwm.bar.block.datetime({
         format = "{}",
-        date_format = "%m/%d - %-I:%M %P",
+        date_format = "%a, %b %d - %-I:%M %P",
         interval = 1,
         color = colors.cyan,
         underline = false,
@@ -215,9 +234,11 @@ oxwm.bar.set_scheme_urgent(colors.red, colors.bg, colors.red)
 -- Basic window management
 
 oxwm.key.bind({ modkey }, "Return", oxwm.spawn_terminal())
+oxwm.key.bind({ modkey, "Shift" }, "Return", oxwm.spawn({ "sh", "-c", "st" }))
 -- Launch Dmenu
+-- oxwm.key.bind({ modkey }, "D", oxwm.spawn({ "sh", "-c", "dmenu_run -l 10" }))
+-- Launch rofi
 oxwm.key.bind({ modkey }, "D", oxwm.spawn({ "sh", "-c", "rofi -modi drun,run -show drun" }))
-oxwm.key.bind({ modkey, "Shift" }, "Return", oxwm.spawn({ "sh", "-c", "alacritty" }))
 -- Copy screenshot to clipboard
 oxwm.key.bind({ modkey }, "S", oxwm.spawn({ "sh", "-c", "maim -s | xclip -selection clipboard -t image/png" }))
 oxwm.key.bind({ modkey }, "Q", oxwm.client.kill())
